@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26392e">
+<meta name="description" content="Build a New Orleans food, music, and entertainment empire. A Level 29 Entertainment game.">
+<title>Tycoon: New Orleans | Level 29 Entertainment</title>
+<link rel="icon" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script>
+<script src="game.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="https://level29ent.com/" target="_blank" rel="noopener"><img src="assets/level29-logo.png" alt="Official Level 29 ENT logo"><span>LEVEL 29 <b>ENTERTAINMENT</b></span></a>
+ <div class="top-title">TYCOON <span>·</span> NEW ORLEANS</div>
+ <div class="tools">
+  <button id="sound" class="iconbtn" aria-label="Mute sound" title="Sound">Sound on</button>
+  <button id="pause" class="iconbtn" aria-label="Pause game">Pause</button>
+  <button id="help" class="iconbtn" aria-label="How to play">?</button>
+ </div>
+</header>
+
+<main id="app">
+ <section class="hero">
+  <img class="hero-photo" src="assets/hero.webp" alt="Historic buildings and horse-drawn carriage on Bourbon Street in the French Quarter">
+  <canvas id="weather" aria-hidden="true"></canvas>
+  <div class="hero-content">
+   <div class="eyebrow">LOUISIANA &nbsp; / &nbsp; A CRESCENT CITY STORY</div>
+   <h1>Tycoon:<br><em>New Orleans</em></h1>
+   <p>From one corner café to the heart of the Crescent City.</p>
+  </div>
+  <div class="hero-stamp"><span>EST.</span><strong>29</strong><span>NOLA</span></div>
+  <div class="dayplate"><span id="day">DAY 1</span><button id="speed" aria-label="Change game speed">1× speed</button></div>
+ </section>
+
+ <section class="ledger" aria-label="Financial overview">
+  <div class="stat primary"><span>Cash on hand</span><strong id="cash">$1,200</strong><small id="saved">Saved on this device</small></div>
+  <div class="stat"><span>Net cash flow</span><strong id="net">+$11/s</strong><small id="breakdown">$14 revenue − $3 expenses</small></div>
+  <div class="stat"><span>Businesses</span><strong id="owned">1 <i>/ 7</i></strong><small id="staffcount">0 managers hired</small></div>
+  <div class="stat"><span>Local reputation</span><strong id="rep">0</strong><small>Earned through good service</small></div>
+ </section>
+
+ <div class="layout">
+  <section class="maincol">
+   <nav class="tabs" aria-label="Game sections">
+    <button data-tab="properties" class="active" aria-pressed="true">Properties</button>
+    <button data-tab="managers" aria-pressed="false">Managers</button>
+    <button data-tab="ledger" aria-pressed="false">Cash ledger</button>
+    <button data-tab="milestones" aria-pressed="false">Milestones <span id="badge" hidden>0</span></button>
+   </nav>
+   <div class="section-head"><div><div class="eyebrow dark" id="sectionKicker">YOUR PORTFOLIO</div><h2 id="sectionTitle">The city is your business</h2></div><div id="filter" class="filters"><button data-filter="all" class="active">All</button><button data-filter="owned">Owned</button><button data-filter="available">For sale</button></div></div>
+   <div id="content"></div>
+  </section>
+
+  <aside class="sidebar">
+   <section class="dispatch" id="dispatch">
+    <div class="paper-head"><span>THE CRESCENT DISPATCH</span><span id="eventDay">No. 1</span></div>
+    <div class="event-label" id="eventLabel">CITY WEATHER</div>
+    <h2 id="eventName">Golden hour on the Quarter</h2>
+    <p id="eventDesc"></p>
+    <div class="meter"><span id="eventProgress"></span></div>
+    <div class="event-foot"><span id="eventRemaining"></span><span id="forecast"></span></div>
+    <button id="prepare" class="secondary wide" hidden></button>
+   </section>
+   <section class="promo">
+    <div class="eyebrow">A LITTLE NEIGHBORHOOD HOSPITALITY</div>
+    <h3>Throw an open house</h3>
+    <p>Invite the neighborhood in. Earn an immediate return and 8 reputation points.</p>
+    <button id="promote" class="brass wide">Host open house</button>
+    <small id="promoDetail"></small>
+   </section>
+   <section class="nextgoal">
+    <div class="eyebrow dark">NEXT MILESTONE</div>
+    <h3 id="goalName"></h3><p id="goalDesc"></p>
+    <button id="goalButton" class="textbtn">View milestones →</button>
+   </section>
+  </aside>
+ </div>
+ <footer><div><img src="assets/level29-logo.png" alt=""><span>Level 29 Entertainment · Houston, Texas</span></div><div><a href="credits.html">Photo &amp; art credits</a><button id="reset" class="textbtn">New game</button></div></footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog"><div id="dialogBody"></div></dialog>
+
+<section id="intro" class="intro" aria-label="Welcome to Tycoon: New Orleans">
+ <img class="intro-bg" src="assets/hero.webp" alt="">
+ <div class="intro-shade"></div>
+ <div class="intro-brand"><img src="assets/level29-logo.png" alt="Official Level 29 ENT logo"><span>LEVEL 29 ENTERTAINMENT PRESENTS</span></div>
+ <div class="intro-card">
+  <div class="eyebrow">FOOD · MUSIC · THE CRESCENT CITY</div>
+  <h1>Tycoon:<br><em>New Orleans</em></h1>
+  <div class="ornament"><span></span> ✦ <span></span></div>
+  <p>Start with a beignet café. Build a city full of good food, great music, and unforgettable nights.</p>
+  <button id="start" class="brass">Open for business <span>→</span></button>
+  <small id="introNote">Progress saves automatically on this device.</small>
+ </div>
+ <div class="intro-bottom"><span>FRENCH QUARTER</span><span>TREMÉ</span><span>FRENCHMEN STREET</span><span>THE BAYOU</span></div>
+</section>
+</body>
+</html>

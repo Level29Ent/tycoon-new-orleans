@@ -1,0 +1,8 @@
+Zilla Slab
+Copyright 2017, The Mozilla Foundation
+
+Alegreya Sans
+Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
+
+These fonts are licensed under the SIL Open Font License, Version 1.1.
+https://openfontlicense.org
